@@ -1,6 +1,11 @@
 (function () {
-  var students = [];
+  var students = [
+    { name: "علي اسماعيل توفيق اسماعيل", id: "2301083", avg: 90 },
+    { name: " علي محمد علي  ", id: "2301099", avg: 49 }
+    
+  ];
   var form = document.getElementById("studentForm");
+  var nameInput = document.getElementById("studentName");
   var idInput = document.getElementById("studentId");
   var avgInput = document.getElementById("studentAvg");
   var errorBox = document.getElementById("errorBox");
@@ -35,19 +40,19 @@
     allBody.innerHTML = "";
     failBody.innerHTML = "";
     if (students.length === 0) {
-      allBody.appendChild(emptyRow(2, "لا توجد بيانات"));
+      allBody.appendChild(emptyRow(3, "لا توجد بيانات"));
     }
     students.forEach(function (s) {
-      addRow(allBody, [s.id, fmt(s.avg)]);
+      addRow(allBody, [s.name, s.id, fmt(s.avg)]);
     });
     var failing = students.filter(function (s) {
       return s.avg >= 40 && s.avg <= 49;
     });
     if (failing.length === 0) {
-      failBody.appendChild(emptyRow(3, "لا يوجد طلاب متعثرون"));
+      failBody.appendChild(emptyRow(4, "لا يوجد طلاب متعثرون"));
     }
     failing.forEach(function (s) {
-      addRow(failBody, [s.id, fmt(s.avg), fmt(Math.min(s.avg + 5, 50))]);
+      addRow(failBody, [s.name, s.id, fmt(s.avg), fmt(Math.min(s.avg + 5, 50))]);
     });
   }
 
@@ -69,7 +74,7 @@
       errorBox.textContent = "رقم الطالب موجود بالفعل";
       return;
     }
-    students.push({ id: id, avg: avg });
+    students.push({ name: nameInput.value.trim(), id: id, avg: avg });
     idInput.value = "";
     avgInput.value = "";
     idInput.focus();
