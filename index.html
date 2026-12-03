@@ -14,11 +14,15 @@
 <div class="card-header">إدخال بيانات الطالب</div>
 <div class="card-body">
 <form id="studentForm" class="row g-3" novalidate>
-<div class="col-12 col-md-5">
+<div class="col-12 col-md-4">
+<label for="studentName" class="form-label">اسم الطالب</label>
+<input type="text" id="studentName" class="form-control" autocomplete="off">
+</div>
+<div class="col-12 col-md-3">
 <label for="studentId" class="form-label">رقم الطالب (ID)</label>
 <input type="text" id="studentId" class="form-control" autocomplete="off">
 </div>
-<div class="col-12 col-md-5">
+<div class="col-12 col-md-3">
 <label for="studentAvg" class="form-label">متوسط الدرجات (Average)</label>
 <input type="number" id="studentAvg" class="form-control" step="any" min="0" max="100">
 </div>
@@ -34,7 +38,7 @@
 <div class="card-body">
 <div class="table-responsive">
 <table class="table table-bordered align-middle">
-<thead><tr><th>رقم الطالب</th><th>متوسط الدرجات</th></tr></thead>
+<thead><tr><th>اسم الطالب</th><th>رقم الطالب</th><th>متوسط الدرجات</th></tr></thead>
 <tbody id="allBody"></tbody>
 </table>
 </div>
@@ -45,7 +49,7 @@
 <div class="card-body">
 <div class="table-responsive">
 <table class="table table-bordered align-middle">
-<thead><tr><th>رقم الطالب</th><th>المتوسط الحالي</th><th>المتوسط الجديد بعد الرأفة</th></tr></thead>
+<thead><tr><th>اسم الطالب</th><th>رقم الطالب</th><th>المتوسط الحالي</th><th>المتوسط الجديد بعد الرأفة</th></tr></thead>
 <tbody id="failBody"></tbody>
 </table>
 </div>
